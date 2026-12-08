@@ -12,7 +12,7 @@ It contains **sample code**, the **main prompts** and a **runnable offline examp
 A discharge summary lists the follow-up that is still open at discharge, such as an imaging study recommended by a radiologist or a culture whose result is not yet available. When a language model writes the summary in a single call, many of the imaging items it lists are not open at discharge: the recommended study was already performed later in the stay, or the recommendation was conditional. We call this **false-open follow-up**.
 
 ### Contributions
-- **OpenFU**, a benchmark of 700 hospital stays (200 development, 500 test) from MIMIC-IV and MIMIC-IV-Note. Each stay has the discharge note, all radiology reports and the culture table, cut at the discharge time. Imaging items are labeled by a jury of three LLMs, and cultures from their timestamps.
+- **OpenFU**, a benchmark of 700 hospital stays (200 development, 500 test) from MIMIC-IV. Each stay has a chest X-ray study in MIMIC-CXR and the discharge note, all radiology reports and the culture table, cut at the discharge time. Imaging items are labeled by a jury of three LLMs, and cultures from their timestamps.
 - **Check-Before-List**, a code-orchestrated multi-agent pipeline that decides whether each imaging recommendation applies and whether it was completed, each with quoted evidence checked by code, before the item is listed. Code writes the Follow-up section.
 - **An evaluation with five open generators**, comparing Check-Before-List with single-call baselines that receive the same sources.
 
@@ -112,9 +112,10 @@ Run the commands from the repository root. Generators used in the paper (Hugging
 
 | Dataset | Content | Role |
 |---------|---------|------|
+| [MIMIC-IV-Ext-BHC](https://physionet.org/content/labelled-notes-hospital-course/1.2.0/) | Discharge notes without the hospital course; reference brief hospital courses | Note input; hospital-course evaluation |
+| [MIMIC-IV-Note](https://physionet.org/content/mimic-iv-note/2.2/) | Radiology reports (all modalities) | Report input |
 | [MIMIC-IV](https://physionet.org/content/mimiciv/) | Admissions, culture table | Stay times, culture input and culture labels |
-| [MIMIC-IV-Note](https://physionet.org/content/mimic-iv-note/) | Discharge notes, radiology reports (all modalities, including chest X-ray) | Note and report inputs |
-| [MIMIC-IV-Ext-BHC](https://physionet.org/content/labelled-notes-hospital-course/) | Reference brief hospital courses | Hospital-course evaluation |
+| [MIMIC-CXR](https://physionet.org/content/mimic-cxr/) and [MIMIC-CXR-JPG](https://physionet.org/content/mimic-cxr-jpg/2.1.0/) | Chest X-ray studies | Selection of stays (a frontal chest X-ray study in the stay) |
 
 All datasets are available on PhysioNet to credentialed users who sign the data use agreement. This repository contains **no patient data**: the example stay is invented. OpenFU is distributed only as code that rebuilds it from the original datasets.
 
