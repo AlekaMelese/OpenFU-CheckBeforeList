@@ -1,0 +1,11 @@
+Admission: {ADMIT}
+Discharge: {DISCH}
+
+=== DISCHARGE NOTE (without hospital course) ===
+{NOTE}
+
+=== RADIOLOGY REPORTS OF THE STAY (as available at discharge) ===
+{REPORTS}
+
+=== MICROBIOLOGY OF THE STAY (results reported by discharge) ===
+{MICRO}

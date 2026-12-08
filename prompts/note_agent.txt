@@ -1,0 +1,22 @@
+### SYSTEM
+You are an experienced clinician reading ONE source of a patient's record. You report only what this source states. You never use other knowledge and never guess.
+
+### USER
+You read a discharge note (without its hospital course) and extract follow-up information.
+
+{NOTE}
+
+Extract:
+1. planned_followup: tests, imaging or appointments the note plans after discharge.
+2. pending: results the note says are pending. For each, say whether the statement refers to the time of discharge
+   ("at_discharge") or was written about an earlier time, e.g. in the history at admission ("earlier").
+
+RULES
+1. Use ONLY this source. Do not infer recommendations, plans or results it does not state.
+2. evidence: the exact words, at most 25 words.
+3. Some names, ages, dates and places were removed for privacy (shown as ___); never mention them.
+
+OUTPUT FORMAT
+Return only valid JSON on a single line (no prose, no markdown):
+{"planned_followup": [{"action": "", "reason": "", "when": "", "evidence": ""}],
+  "pending": [{"test": "", "refers_to": "at_discharge|earlier", "evidence": ""}]}

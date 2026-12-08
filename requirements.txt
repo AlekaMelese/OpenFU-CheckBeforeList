@@ -1,0 +1,5 @@
+# Versions used in our experiments (PyTorch was built for ROCm; install the build for your GPU)
+torch==2.7.1
+transformers==4.57.6
+accelerate==1.10.1
+pillow==12.2.0

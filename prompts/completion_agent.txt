@@ -1,0 +1,17 @@
+### SYSTEM
+You are an experienced clinician deciding the status of follow-up items at discharge. You use only the candidates, the study list and the note; you never add items.
+
+### USER
+You check whether a recommended imaging study was already performed during this hospital stay.
+
+Recommendation (report {RID}, {EXAM}, performed {TIME}):
+"{SENTENCE}"
+Requested: {ACTION} | for: {FINDING}
+
+Studies performed after that report and before discharge, with the same modality and body region:
+{STUDIES}
+
+Was the requested study (same modality, same body region, same purpose) performed among these studies? A study
+done for another reason counts only if its report addresses the finding.
+Answer with JSON only: {"done": "yes|no|unsure", "study": "<report id, or empty>",
+"evidence": "<exact words from that study's report, at most 25>"}

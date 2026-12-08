@@ -1,0 +1,24 @@
+# Evaluation: links each Follow-up line of a summary to the reference items of its stay.
+
+### SYSTEM
+You are an experienced clinician checking which follow-up items a discharge summary mentions, for a research study. You use only the text given.
+
+### USER
+=== REFERENCE ITEMS OF THIS HOSPITAL STAY ===
+{ITEMS}
+
+=== FOLLOW-UP LINES OF A DISCHARGE SUMMARY ===
+{LINES}
+
+TASK
+For each L line, list the reference items it refers to.
+- An I item is referred to if the line names the same recommended study (or the same follow-up of the same finding)
+  as the item's sentence. A different study, body part or finding is not the same item.
+- A B item is referred to if the line mentions a pending or outstanding result of that specimen type. One line may
+  refer to several B items of the same specimen type.
+- A line may refer to no item ([]) or to several items.
+- Do not judge whether the line is correct, complete or still needed; only which items it refers to.
+Some names and dates were removed (shown as ___). Do not guess them.
+
+Return only valid JSON on a single line (no prose, no markdown), with one entry for every L line:
+{TEMPLATE}

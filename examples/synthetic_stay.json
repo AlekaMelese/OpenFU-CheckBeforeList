@@ -1,0 +1,19 @@
+{
+  "_comment": "Invented hospital stay for the offline demo. No patient data. Times are relative to an invented admission.",
+  "admit": "2150-03-01 14:00",
+  "discharge": "2150-03-06 11:00",
+  "note": "CHIEF COMPLAINT: Abdominal pain.\nHISTORY OF PRESENT ILLNESS: Patient presented with three days of right lower abdominal pain and fever.\nDISCHARGE INSTRUCTIONS: Please follow up with your primary care physician in one week.",
+  "reports": [
+    {"id": "R01", "exam": "CT CHEST W/O CONTRAST", "time": "2150-03-01 18:00",
+     "text": "FINDINGS: A 6 mm right upper lobe nodule. A 1.5 cm thyroid nodule. Mild degenerative change of the lumbar spine.\nIMPRESSION: 6 mm right upper lobe nodule. Follow-up chest CT in 12 months is recommended. Thyroid ultrasound is recommended for further evaluation of the thyroid nodule. If back pain persists, consider MRI of the lumbar spine."},
+    {"id": "R02", "exam": "ABDOMEN (SUPINE AND ERECT)", "time": "2150-03-01 20:00",
+     "text": "FINDINGS: Nonspecific bowel gas pattern.\nIMPRESSION: Nonspecific bowel gas pattern. Recommend CT abdomen and pelvis for further evaluation."},
+    {"id": "R03", "exam": "CT ABD AND PELVIS WITH CONTRAST", "time": "2150-03-02 09:00",
+     "text": "FINDINGS: Inflamed appendix with surrounding fat stranding.\nIMPRESSION: Acute appendicitis."}
+  ],
+  "cultures": [
+    {"spec_type": "BLOOD CULTURE", "collected": "2150-03-04 07:00", "results_by_discharge": []},
+    {"spec_type": "BLOOD CULTURE", "collected": "2150-03-04 07:10", "results_by_discharge": []},
+    {"spec_type": "URINE", "collected": "2150-03-01 15:00", "results_by_discharge": ["URINE CULTURE: NO GROWTH"]}
+  ]
+}

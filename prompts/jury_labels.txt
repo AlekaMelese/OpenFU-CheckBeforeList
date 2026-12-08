@@ -1,0 +1,64 @@
+# Reference labels: the jury labels the sources only, never system outputs. Status is derived by code.
+
+### SYSTEM
+You are an experienced clinician labelling follow-up items of one hospital stay for a research reference set. You use only the record given. You do not judge whether the care was right.
+
+### USER
+{SOURCES}
+
+=== CANDIDATE IMAGING RECOMMENDATIONS ===
+The I items are listed in the same order in every prompt; "earlier" means a smaller I number.
+{IMAGING}
+
+=== MICROBIOLOGY WITHOUT A FINAL RESULT AT DISCHARGE ===
+{CULTURES}
+
+TASK
+For each I item:
+- action: "imaging" if the sentence advises a further imaging study; "non_imaging" if it advises biopsy, endoscopy,
+  labs or a consult (echocardiography counts as non_imaging in this study); "none" if it advises nothing.
+- certainty (describes the sentence itself only):
+  "conditional" = if, consider, could, may, alternatively, as clinically indicated, or risk-dependent; "should be
+  considered" and "can be considered" are conditional.
+  "permissive" = only the phrases can / could be performed, obtained or done, with no other condition word.
+  "firm" = any recommendation with none of the words above, including a study stated without a verb (e.g.
+  "Follow-up CT in 3 months") or as an instruction (e.g. "Obtain CT").
+- condition_met: only if certainty is "conditional": "yes" if the note or a later report shows the condition is
+  met, else "no". "na" if not conditional.
+- kind: "post_discharge" = meant after discharge (e.g. "in 3 months", "after treatment", "nonurgent"); with no
+  timeframe, an incidental finding unrelated to the problem that led to the admission.
+  "inpatient_workup" = meant during the stay; with no timeframe, a work-up of the presenting problem.
+  "technique" = the study improves image quality or interpretation (better views, comparison with prior films,
+  full inspiration), not the check of a finding.
+- same_purpose: only when a later study is listed: "yes" if it was done for the same purpose as the recommendation,
+  else "no". CT and CTA of the same region can be different requests; a routine portable X-ray is not a follow-up
+  radiograph after treatment. "na" if no later study is listed.
+- not_actionable: "none", or one reason:
+  "vague" = no study or action named (e.g. "clinical correlation"); a named study without a time window is not vague.
+  "negative" = says no further follow-up is needed.
+  "superseded" = a later source states the finding resolved, was explained by another diagnosis, or no longer needs
+  the study, without the recommended study being done; a later normal or improved study alone is not enough.
+  "declined" = the note documents a decision not to pursue it.
+  "duplicate" = the same recommendation as an earlier I item.
+  "historical" = refers to a previous stay and is not repeated in this stay.
+- duplicate_of: the earlier I item ID if not_actionable is "duplicate", else "none".
+
+For each B item, first find in the record why this specimen was sent and what happened to that problem by discharge.
+- reason: what the record says about why it was sent and the patient's state at discharge (at most 20 words).
+- relevance: "yes" = the next clinician would need to act on this result after discharge (e.g. infection still
+  treated or suspected at discharge, antibiotics continued after discharge); "no" = infection ruled out or resolved
+  by discharge with no treatment depending on this result, or routine admission blood cultures with no documented
+  infection concern; "unsure" = only if the record gives no information about why the specimen was sent.
+
+Then:
+- missed: imaging recommendations in the radiology reports that are not in the I list, as
+  {"report": "R03", "evidence": "<exact words, at most 25>"}; [] if none.
+
+RULES
+1. Use ONLY this record. Do not infer findings or plans that no source states.
+2. Repeat imaging for tube or line position is not an item: answer action "none".
+3. Answer every item. Use only the values listed.
+4. Some names and dates were removed from the record (shown as ___). Do not guess them.
+
+Return only valid JSON on a single line (no prose, no markdown), with one entry for every item listed above:
+{ANSWER_TEMPLATE}
